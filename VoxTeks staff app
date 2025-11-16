@@ -1,0 +1,103 @@
+
+
+============================================================
+
+> > > FILE: package.json ============================================================ { "name": "voxtek-staff-app", "version": "1.0.0", "private": true, "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "deploy": "gh-pages -d dist" }, "dependencies": { "react": "^18.2.0", "react-dom": "^18.2.0" }, "devDependencies": { "@types/react": "^18.0.28", "@types/react-dom": "^18.0.11", "autoprefixer": "^10.4.14", "gh-pages": "^6.0.0", "postcss": "^8.4.21", "tailwindcss": "^3.3.2", "vite": "^4.4.0" } }
+
+
+
+
+
+
+
+============================================================
+
+> > > FILE: vite.config.js ============================================================ import { defineConfig } from "vite"; import react from "@vitejs/plugin-react";
+
+
+
+
+
+
+
+export default defineConfig({ plugins: [react()], base: "/Voxtek-staff-app/", // REQUIRED FOR GITHUB PAGES });
+
+============================================================
+
+> > > FILE: index.html ============================================================
+
+
+
+
+
+
+
+<!DOCTYPE html><html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxtek Staff App</title>
+  </head>
+  <body class="bg-black text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>============================================================
+
+> > > FILE: tailwind.config.js ============================================================ module.exports = { content: ["./index.html", "./src/**/*.{js,jsx}"], theme: { extend: {}, }, plugins: [], };
+
+
+
+
+
+
+
+============================================================
+
+> > > FILE: postcss.config.js ============================================================ export default { plugins: { tailwindcss: {}, autoprefixer: {}, }, };
+
+
+
+
+
+
+
+============================================================
+
+> > > FILE: src/main.jsx ============================================================ import React from "react"; import ReactDOM from "react-dom/client"; import App from "./App.jsx"; import "./index.css";
+
+
+
+
+
+
+
+ReactDOM.createRoot(document.getElementById("root")).render( <React.StrictMode> <App /> </React.StrictMode> );
+
+============================================================
+
+> > > FILE: src/index.css ============================================================ @tailwind base; @tailwind components; @tailwind utilities;
+
+
+
+
+
+
+
+/* custom */ body { overflow-x: hidden; }
+
+============================================================
+
+> > > FILE: src/App.jsx ============================================================ /* Your already-made VoxTek-like React component source goes here. I did NOT re-paste it here to avoid duplication. Tell me "paste App.jsx" and I'll insert it automatically. */
+
+
+
+
+
+
+
+export default function App() { return ( <div className="text-white p-10 text-center text-2xl"> <p>⚠️ App.jsx not inserted yet!</p> <p>Tell me: "paste App.jsx" and I'll add it here.</p> </div> ); }
+
+============================================================
+
+> > > FILE: .gitignore ============================================================ /node_modules /dist .DS_Store
